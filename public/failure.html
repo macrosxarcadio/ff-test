@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error en el Pago</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    
+    .error-icon {
+      font-size: 4em;
+      color: #dc3545;
+      margin-bottom: 20px;
+    }
+    
+    h1 {
+      color: #dc3545;
+      margin-bottom: 20px;
+    }
+    
+    .message {
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    
+    .btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1em;
+      border-radius: 25px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      margin: 0 10px;
+    }
+    
+    .btn:hover {
+      background: #0056b3;
+      transform: translateY(-2px);
+    }
+    
+    .btn-retry {
+      background: #28a745;
+    }
+    
+    .btn-retry:hover {
+      background: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="error-icon">❌</div>
+    <h1>Error en el Pago</h1>
+    <div class="message">
+      <p>Hubo un problema procesando tu pago.</p>
+      <p>Por favor, intenta nuevamente o contacta con soporte si el problema persiste.</p>
+    </div>
+    <a href="/" class="btn btn-retry">Intentar Nuevamente</a>
+    <a href="/" class="btn">Volver al Inicio</a>
+  </div>
+</body>
+</html>

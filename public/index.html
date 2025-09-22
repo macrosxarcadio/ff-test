@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Landing con MercadoPago</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 2.5em;
+    }
+    
+    .product-info {
+      margin: 30px 0;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+    
+    .price {
+      font-size: 2em;
+      color: #28a745;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    
+    #buyBtn {
+      background: #00a650;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2em;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,166,80,0.3);
+    }
+    
+    #buyBtn:hover {
+      background: #008f47;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,166,80,0.4);
+    }
+    
+    #buyBtn:active {
+      transform: translateY(0);
+    }
+    
+    .loading {
+      display: none;
+      margin-top: 20px;
+    }
+    
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #00a650;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛍️ Mi Tienda Online</h1>
+    
+    <div class="product-info">
+      <h2>Producto Premium</h2>
+      <p>Descripción del producto que estás a punto de comprar</p>
+      <div class="price">$1,500 ARS</div>
+    </div>
+    
+    <button id="buyBtn">💳 Pagar con MercadoPago</button>
+    
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Procesando pago...</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      const btn = document.getElementById("buyBtn");
+      const loading = document.getElementById("loading");
+      
+      // Mostrar loading
+      btn.style.display = "none";
+      loading.style.display = "block";
+      
+      fetch("/.netlify/functions/create_preference", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          title: "Producto Premium", 
+          unit_price: 1500,
+          quantity: 1,
+          payer_email: "comprador@ejemplo.com" // Opcional
+        }),
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.ok) {
+            window.location.href = data.init_point;
+          } else {
+            alert("Error al generar pago: " + (data.error || "Error desconocido"));
+            // Restaurar botón
+            btn.style.display = "block";
+            loading.style.display = "none";
+          }
+        })
+        .catch(err => {
+          alert("Error de conexión: " + err.message);
+          // Restaurar botón
+          btn.style.display = "block";
+          loading.style.display = "none";
+        });
+    });
+  </script>
+</body>
+</html>

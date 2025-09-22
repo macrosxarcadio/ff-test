@@ -1,0 +1,23 @@
+{
+  "name": "my-netlify-site",
+  "version": "1.0.0",
+  "description": "Sitio Netlify con integración MercadoPago",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:netlify": "netlify dev",
+    "build": "echo 'No build step required'",
+    "deploy": "netlify deploy --prod",
+    "deploy:preview": "netlify deploy",
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "mercadopago": "^2.0.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "keywords": ["netlify", "mercadopago", "ecommerce"],
+  "author": "",
+  "license": "MIT"
+}
